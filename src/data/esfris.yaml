@@ -19,6 +19,9 @@
 # Country membership is listed per infrastructure under "Political support" in
 # the ESFRI portfolio (https://ri-portfolio.esfri.eu).
 #
+# website is always the European infrastructure's own site, never an Irish
+# partner. The Irish link goes in national_node, once the node is in IENN.
+#
 # website/logo/email are left null where not yet verified — filled in as a
 # follow-up research pass, not guessed.
 
@@ -121,6 +124,7 @@
   site_structure: Single-sited
   website: "https://www.ctao.org/"
   logo: img/logos/ctao.svg
+  logo_is_white: true  # shown on a dark background
   email: null
 
 - id: danubius-ri
@@ -295,6 +299,7 @@
   site_structure: Single-sited
   website: "https://elt.eso.org/"
   logo: img/logos/elt.png
+  logo_is_white: true  # shown on a dark background
   email: null
 
 - id: elter-ri
@@ -367,6 +372,9 @@
   logo: img/logos/emso-eric.png
   logo_is_white: true  # shown on a dark background
   email: null
+  national_node:
+    name: "Marine Institute"
+    website: "https://www.marine.ie/"
 
 - id: epos-eric
   name: EPOS-ERIC
@@ -448,7 +456,7 @@
   tier: to_be_onboarded
   roadmap_status: Project
   site_structure: Distributed
-  website: "https://www.ucc.ie/en/susferm/"
+  website: "https://ibisba.eu/"
   logo: img/logos/eu-ibisba.png
   email: null
 
@@ -536,6 +544,9 @@
   logo: img/logos/euro-argo-eric.png
   logo_is_white: true  # shown on a dark background
   email: null
+  national_node:
+    name: "Marine Institute"
+    website: "https://www.marine.ie/"
 
 - id: euro-bioimaging-eric
   name: Euro-BioImaging ERIC
@@ -687,7 +698,7 @@
   tier: to_be_onboarded
   roadmap_status: null
   site_structure: null
-  website: "https://project.isbe.eu/"
+  website: null  # project.isbe.eu is gone, and isbe.eu is now an unrelated company
   logo: null
   email: null
 
@@ -748,6 +759,9 @@
   logo_is_white: true  # shown on a dark background
   email: null
   people_page_email: marinergi@ucc.ie  # shown on the People page only
+  national_node:
+    name: "MaREI, UCC"
+    website: "https://www.marei.ie/"
 
 - id: metrofood-ri
   name: METROFOOD-RI
@@ -801,7 +815,7 @@
   tier: to_be_onboarded
   roadmap_status: Landmark
   site_structure: Distributed
-  website: "https://www.ichec.ie/"
+  website: "https://prace-ri.eu/"
   logo: img/logos/prace.png
   email: null
 
@@ -898,8 +912,8 @@
   description: Distributes precise time and frequency signals over optical fibre networks for research.
   domain: Data, Computing & Digital RIs
   eosc_cluster: null
-  ireland_status: Prospective member
-  tier: to_be_onboarded
+  ireland_status: Not a member yet (prospective member in the ESFRI Roadmap 2026)
+  tier: not_member
   roadmap_status: Project
   site_structure: Distributed
   website: "https://forest-ri.eu/"

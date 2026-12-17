@@ -45,12 +45,12 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
   {
     key: "to_be_onboarded",
     label: "To Be Onboarded",
-    intro: "Ireland is a member or prospective member of this ESFRI, but it isn't part of the IENN grassroots forum yet.",
+    intro: "Ireland is a member of these ESFRIs, but they aren't part of the IENN grassroots forum yet.",
   },
   {
     key: "not_member",
     label: "Not a Member",
-    intro: "Ireland is not currently a member of this ESFRI.",
+    intro: "Ireland is not currently a member of these ESFRIs.",
   },
 ];
 ---
@@ -60,9 +60,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     <div class="container">
       <h1>ESFRI Registry</h1>
       <p class="section-intro" style="margin-left:0;">
-        Every ESFRI Research Infrastructure, classified by Ireland's
-        current engagement with the IENN grassroots forum. Filter by
-        thematic area or search by name below.
+        Every ESFRI Research Infrastructure, grouped by Ireland's engagement with IENN. Filter by area or search by name.
       </p>
     </div>
   </section>
@@ -77,7 +75,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
               <h3 class="legend-subheading">Engagement tiers</h3>
               <ul class="legend-list">
                 <li><span class="badge badge-tier-engaged">Engaged</span> founding/active IENN members.</li>
-                <li><span class="badge badge-tier-to-be-onboarded">To Be Onboarded</span> Ireland is a member or prospective member, but the infrastructure isn't in IENN yet.</li>
+                <li><span class="badge badge-tier-to-be-onboarded">To Be Onboarded</span> Ireland is a member, but the infrastructure isn't in IENN yet.</li>
                 <li><span class="badge badge-tier-not-member">Not a Member</span> Ireland has no current membership.</li>
               </ul>
             </div>
@@ -367,11 +365,11 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     }
 
     .tier-section-to_be_onboarded .tier-bar {
-      background: var(--color-blue-800);
+      background: var(--color-teal-700);
     }
 
     .tier-section-not_member .tier-bar {
-      background: var(--color-slate-600);
+      background: var(--color-sage-600);
     }
 
     .tier-section-engaged {
@@ -394,7 +392,6 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     .tier-intro {
       color: #fff;
       margin-bottom: 0;
-      max-width: 760px;
     }
 
     .tier-body {

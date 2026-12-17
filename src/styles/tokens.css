@@ -12,8 +12,8 @@
   --color-green-700: #14653f;
   --color-green-600: #169b62;
   --color-green-500: #1fae70;
-  --color-blue-800: #1d4468;
-  --color-slate-600: #4a5561;
+  --color-teal-700: #17746b;
+  --color-sage-600: #56695f;
   --color-gray-600: #55635c;
   --color-gray-700: #465049;
 
@@ -22,12 +22,12 @@
   --color-bg-subtle: #f5f8f6;
   --color-surface: #ffffff;
   --color-border: #cbd5d0;
-  --color-header-bg: #e3f0e9;     /* page header */
-  --color-band: #e1e8ef;          /* alternate sections */
-  --color-band-border: #c3cfdb;
-  --color-tier-engaged: #d9ebe1;  /* Members page groups */
-  --color-tier-onboard: #d8e4f0;
-  --color-tier-notmember: #e4e6e9;
+  --color-header-bg: #dcece3;     /* page header */
+  --color-band: #edf3ef;          /* alternate sections */
+  --color-band-border: #c6d6cc;
+  --color-tier-engaged: #dcece3;  /* Members page groups */
+  --color-tier-onboard: #dbefec;
+  --color-tier-notmember: #ebefec;
   --color-text: #142620;
   --color-text-muted: var(--color-gray-600);
   --color-heading: #0a3d26;
@@ -79,13 +79,13 @@
     --color-bg: #0b1712;
     --color-bg-subtle: #10201a;
     --color-surface: #14261f;
-    --color-border: #35505f;
+    --color-border: #345244;
     --color-header-bg: #12291e;
-    --color-band: #16263a;
-    --color-band-border: #2c435c;
+    --color-band: #13241c;
+    --color-band-border: #2b4739;
     --color-tier-engaged: #103323;
-    --color-tier-onboard: #16283d;
-    --color-tier-notmember: #22282e;
+    --color-tier-onboard: #0f2f2c;
+    --color-tier-notmember: #1b2520;
     --color-text: #e7f2ec;
     --color-text-muted: #9fb6ab;
     --color-heading: #ffffff;
@@ -137,6 +137,7 @@ h3 { font-size: var(--fs-h3); font-weight: 600; }
 h4 { font-size: var(--fs-h4); font-weight: 600; }
 
 p {
+  text-wrap: pretty;
   margin: 0 0 var(--space-4);
   color: var(--color-text);
 }
@@ -378,5 +379,5 @@ img {
 .page-header-section .section-intro {
   margin: var(--space-3) 0 0;
   text-align: left;
-  max-width: 760px;
+  max-width: none;
 }
