@@ -337,6 +337,13 @@ img {
   height: auto;
 }
 
+/* One-line intros: the artwork reaches into the header's padding, so the header
+   is as short as the ones without artwork (Members). */
+.hero-compact .hero-illustration {
+  width: 165px;
+  margin-block: -28px;
+}
+
 @media (max-width: 900px) {
   .hero-illustration {
     display: none;
