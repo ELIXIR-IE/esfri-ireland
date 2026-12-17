@@ -4,6 +4,7 @@ import rawYaml from "../data/people.yaml?raw";
 import rawEsfris from "../data/esfris.yaml?raw";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PEOPLE_ILLUSTRATION } from "../lib/icons";
+import { DEFAULT_BRAND, RI_BRANDS } from "../lib/ri-brands";
 
 interface Person {
   name: string;
@@ -23,20 +24,33 @@ const people = yaml.load(rawYaml) as Person[];
 const esfris = yaml.load(rawEsfris) as {
   id: string;
   name: string;
+  full_name: string;
   domain: string;
   tier: string;
+  website: string | null;
+  logo: string | null;
+  logo_is_white?: boolean;
+  national_node?: { name: string; website: string };
   people_page_email?: string;
 }[];
 
 const groupOrder = [...new Set(people.map((p) => p.esfri))].sort((a, b) => a.localeCompare(b));
-const groups = groupOrder.map((esfri) => ({
-  esfri,
-  domain: people.find((p) => p.esfri === esfri)!.domain,
-  email: esfris.find((e) => e.id === people.find((p) => p.esfri === esfri)!.ri)?.people_page_email,
-  people: people
+const groups = groupOrder.map((esfri) => {
+  const members = people
     .filter((p) => p.esfri === esfri)
-    .sort((a, b) => a.name.localeCompare(b.name)),
-}));
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const ri = esfris.find((e) => e.id === members[0].ri);
+  const brand = RI_BRANDS[members[0].ri] ?? DEFAULT_BRAND;
+  return {
+    esfri,
+    domain: members[0].domain,
+    ri,
+    brand,
+    logo: brand.logo ?? ri?.logo,
+    logoOnDark: brand.logo ? brand.logoOnDark : ri?.logo_is_white,
+    people: members,
+  };
+});
 
 const covered = new Set(people.map((p) => p.ri));
 const awaitingContact = esfris.filter((e) => e.tier !== "not_member" && !covered.has(e.id));
@@ -72,16 +86,40 @@ const issueUrl =
     </div>
   </section>
 
-  {groups.map((group, i) => (
-    <section class:list={["section", "people-group", i % 2 === 0 && "section-subtle"]} data-people-group={group.esfri}>
-      <div class="container">
-          <h2 class="people-group-heading">
-            {group.esfri}
-            <span class="people-group-domain">{group.domain}</span>
-          </h2>
-          {group.email && (
-            <p>General contact: <a href={`mailto:${group.email}`}>{group.email}</a></p>
+  {groups.map((group) => (
+    <section
+      class="section ri-section"
+      data-people-group={group.esfri}
+      style={`--ri-panel:${group.brand.panel};--ri-accent:${group.brand.accent};--ri-tint:${group.brand.tint}`}
+    >
+      <div class="ri-watermark" aria-hidden="true" set:html={group.brand.motif} />
+      <div class="container ri-layout">
+        <div class="ri-panel">
+          {group.logo && (
+            <div class:list={["ri-logo", group.logoOnDark && "ri-logo-dark"]}>
+              <img src={`${base}${group.logo}`} alt="" />
+            </div>
           )}
+          <div class="ri-panel-body">
+            <div class="ri-panel-motif" aria-hidden="true" set:html={group.brand.motif} />
+            <h2>{group.esfri}</h2>
+            <p class="ri-domain">{group.domain}</p>
+            {group.ri?.people_page_email && (
+              <p class="ri-contact">
+                General contact
+                <a href={`mailto:${group.ri.people_page_email}`}>{group.ri.people_page_email}</a>
+              </p>
+            )}
+            <ul class="ri-links">
+              {group.ri?.national_node && (
+                <li><a href={group.ri.national_node.website} target="_blank" rel="noopener">{group.ri.national_node.name}</a></li>
+              )}
+              {group.ri?.website && (
+                <li><a href={group.ri.website} target="_blank" rel="noopener">{group.ri.name} in Europe</a></li>
+              )}
+            </ul>
+          </div>
+        </div>
           <div class="grid people-grid">
             {group.people.map((person) => (
               <div class="card person-card" data-esfri={person.esfri}>
@@ -127,7 +165,7 @@ const issueUrl =
   ))}
 
   {awaitingContact.length > 0 && (
-    <section class:list={["section", "people-group", groups.length % 2 === 0 && "section-subtle"]} id="awaiting-contact">
+    <section class="section people-group awaiting-section" id="awaiting-contact">
       <div class="container">
           <h2 class="people-group-heading">Contacts to be confirmed</h2>
           <p class="awaiting-intro">
@@ -137,8 +175,18 @@ const issueUrl =
           <ul class="awaiting-list">
             {awaitingContact.map((e) => (
               <li class="card awaiting-item">
-                <strong>{e.name}</strong>
-                <span>{e.domain}</span>
+                {e.logo && (
+                  <img
+                    class:list={["awaiting-logo", e.logo_is_white && "awaiting-logo-dark"]}
+                    src={`${base}${e.logo}`}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                <div>
+                  <strong>{e.name}</strong>
+                  <span>{e.domain}</span>
+                </div>
               </li>
             ))}
           </ul>
@@ -146,7 +194,7 @@ const issueUrl =
     </section>
   )}
 
-  <section class:list={["section", "people-group", groups.length % 2 === 1 && "section-subtle"]}>
+  <section class="section people-group">
     <div class="container">
       <div class="card callout people-callout">
         <h2>Not listed here, or need an update?</h2>
@@ -235,22 +283,151 @@ const issueUrl =
     }
 
     .people-group-heading {
+      margin-bottom: var(--space-3);
+    }
+
+    /* One branded section per infrastructure, colours from lib/ri-brands.ts */
+    .ri-section {
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-7) 0;
+      background: var(--ri-tint);
+      border-top: 4px solid var(--ri-accent);
+    }
+
+    .ri-watermark {
+      position: absolute;
+      right: -50px;
+      bottom: -70px;
+      width: 420px;
+      color: var(--ri-accent);
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .ri-watermark :global(svg),
+    .ri-panel-motif :global(svg) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ri-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .ri-panel {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--ri-panel);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ri-logo {
       display: flex;
-      align-items: baseline;
-      gap: var(--space-3);
+      align-items: center;
+      justify-content: center;
+      height: 132px;
+      padding: var(--space-4) var(--space-5);
+      background: #fff;
+      border-bottom: 4px solid var(--ri-accent);
+    }
+
+    .ri-logo-dark {
+      background: color-mix(in srgb, var(--ri-panel) 78%, #000);
+    }
+
+    .ri-logo img {
+      max-width: 100%;
+      height: 92px;
+      object-fit: contain;
+    }
+
+    .ri-panel-body {
+      position: relative;
+      padding: var(--space-5);
+    }
+
+    .ri-panel-body > :not(.ri-panel-motif) {
+      position: relative;
+    }
+
+    .ri-panel-motif {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 130px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .ri-panel h2 {
+      margin-bottom: var(--space-1);
+      color: #fff;
+    }
+
+    .ri-panel p {
+      color: #fff;
+    }
+
+    .ri-panel a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--ri-accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .ri-panel a:hover {
+      text-decoration-color: #fff;
+    }
+
+    .ri-domain {
       margin-bottom: var(--space-4);
     }
 
-    .people-group-domain {
+    .ri-contact {
+      margin-bottom: var(--space-4);
       font-size: var(--fs-small);
-      font-weight: 500;
-      color: var(--color-text-muted);
+    }
+
+    .ri-contact a {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .ri-links {
+      display: grid;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 900px) {
+      .ri-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .ri-section {
+        background: color-mix(in srgb, var(--ri-panel) 30%, #0b1712);
+      }
+
+      .ri-watermark {
+        opacity: 0.16;
+      }
     }
 
     .people-grid {
-      margin-top: var(--space-4);
-      grid-template-columns: repeat(auto-fill, 240px);
-      justify-content: start;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     }
 
     .person-card {
@@ -259,7 +436,11 @@ const issueUrl =
       align-items: center;
       text-align: center;
       gap: var(--space-2);
-      width: 240px;
+      border-top: 4px solid var(--ri-accent);
+    }
+
+    .person-card:hover {
+      border-color: var(--ri-accent);
     }
 
     .person-avatar {
@@ -278,7 +459,8 @@ const issueUrl =
     .person-photo {
       padding: 0;
       object-fit: cover;
-      border: 1px solid var(--color-border);
+      border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 3px var(--ri-accent);
     }
 
     .person-name {
@@ -301,7 +483,7 @@ const issueUrl =
     }
 
     .badge-esfri {
-      background: var(--color-green-800);
+      background: var(--ri-panel);
       color: #fff;
       text-transform: uppercase;
       font-size: 0.7rem;
@@ -328,15 +510,21 @@ const issueUrl =
     }
 
     .person-mail:hover {
-      color: var(--color-accent-contrast);
-      background: var(--color-accent);
-      border-color: var(--color-accent);
+      color: #fff;
+      background: var(--ri-panel);
+      border-color: var(--ri-panel);
     }
 
     .mail-icon {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+    }
+
+    /* Same amber as "To Be Onboarded" on the Members page */
+    .awaiting-section {
+      background: var(--color-tier-onboard);
+      border-top: 4px solid var(--color-badge-onboard-text);
     }
 
     .awaiting-intro {
@@ -354,12 +542,31 @@ const issueUrl =
 
     .awaiting-item {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
+      align-items: center;
+      gap: var(--space-3);
       padding: var(--space-4);
     }
 
+    .awaiting-item:hover {
+      border-color: var(--color-badge-onboard-text);
+    }
+
+    .awaiting-logo {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      padding: 4px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+
+    .awaiting-logo-dark {
+      background: var(--color-green-900);
+    }
+
     .awaiting-item span {
+      display: block;
       color: var(--color-text-muted);
       font-size: var(--fs-small);
     }

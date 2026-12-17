@@ -97,7 +97,8 @@ docker run --rm -v "$(pwd):/app" -w /app node:22-slim rm -rf .astro dist
   above headings, and no em dashes in page text.
 - Keep sections clearly separated with their own full-width backgrounds.
 - No orange, except the amber of the "To Be Onboarded" badge and its
-  matching section on the Members page. Irish green + white, clean/modern, Inter typeface.
+  matching sections, and the official colours of an infrastructure in its
+  own section of the People page (`src/lib/ri-brands.ts`). Irish green + white, clean/modern, Inter typeface.
 
 ## Contact
 
