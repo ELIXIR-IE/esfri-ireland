@@ -5,7 +5,7 @@
 # 3 Aug 2025), originally an appendix to the EOSC Ireland (v2) paper.
 #
 # tier:
-#   engaged          - founding/active/onboarded IENN grassroots forum member
+#   engaged          - active/onboarded IENN grassroots forum member
 #   to_be_onboarded  - Ireland is a member of this ESFRI RI, not yet in IENN
 #   not_member       - Ireland is not a member of this ESFRI RI (this includes
 #                      observer status, planned membership or project links)
@@ -284,6 +284,7 @@
   national_node:
     name: "ELIXIR Ireland"
     website: "https://elixir-ireland.ie/"
+  people_page_email: elixir@ul.ie  # shown on the People page only
   logo: img/logos/elixir.png
   email: null
 
@@ -699,7 +700,7 @@
   roadmap_status: null
   site_structure: null
   website: null  # project.isbe.eu is gone, and isbe.eu is now an unrelated company
-  logo: null
+  logo: img/logos/isbe.png  # from the Internet Archive copy of project.isbe.eu (2018-04-28)
   email: null
 
 - id: jhr

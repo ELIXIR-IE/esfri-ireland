@@ -13,7 +13,10 @@ interface Person {
   domain: string;
   institute: string;
   role: string;
+  photo?: string;
 }
+
+const base = import.meta.env.BASE_URL;
 
 const people = yaml.load(rawYaml) as Person[];
 
@@ -82,12 +85,23 @@ const issueUrl =
           <div class="grid people-grid">
             {group.people.map((person) => (
               <div class="card person-card" data-esfri={person.esfri}>
-                <div class="person-avatar" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8v1H4v-1Z"></path>
-                  </svg>
-                </div>
+                {person.photo ? (
+                  <img
+                    class="person-avatar person-photo"
+                    src={`${base}${person.photo}`}
+                    alt=""
+                    width="104"
+                    height="104"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="person-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8v1H4v-1Z"></path>
+                    </svg>
+                  </div>
+                )}
                 <h3 class="person-name">{person.name}</h3>
                 <p class="person-role">{person.role}</p>
                 <div class="person-affiliations">
@@ -249,8 +263,8 @@ const issueUrl =
     }
 
     .person-avatar {
-      width: 72px;
-      height: 72px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       background: var(--color-bg-subtle);
       color: #1a1a1a;
@@ -259,6 +273,12 @@ const issueUrl =
       justify-content: center;
       padding: var(--space-3);
       margin-bottom: var(--space-2);
+    }
+
+    .person-photo {
+      padding: 0;
+      object-fit: cover;
+      border: 1px solid var(--color-border);
     }
 
     .person-name {
