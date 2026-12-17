@@ -33,7 +33,7 @@ suite exists.
 - `src/styles/tokens.css` — the **only** stylesheet. CSS custom properties
   (Irish green + white palette, Inter font) plus shared utility classes
   (`.container`, `.section`, `.card`, `.grid`/`.grid-2/3/4`, `.btn`/
-  `.btn-primary`/`.btn-outline`, `.prose`, `.divider`). Reuse
+  `.btn-primary`/`.btn-outline`, `.badge*`, `.divider`). Reuse
   these instead of inventing new one-off styles; page-specific CSS lives in
   a `<style>` block at the bottom of that page's `.astro` file.
 - `src/data/esfris.yaml` — structured data behind the Members registry
@@ -93,9 +93,9 @@ docker run --rm -v "$(pwd):/app" -w /app node:22-slim rm -rf .astro dist
   BioComputingUP `nto-registry` project this site's framework was
   originally modeled on; don't reintroduce CODE_OF_CONDUCT/CITATION.cff/
   AGENTS-for-Claude-skills-style tooling from that project by analogy.
-- Keep the design plain. No small labels above headings, decorative icons or
-  illustrations, pill badges, accent-edged boxes, hover lifts, slogan
-  headings or em dashes in page text.
+- Keep the icons, page illustrations, badges and card layout. No small labels
+  above headings, and no em dashes in page text.
+- Keep sections clearly separated with their own full-width backgrounds.
 - No orange. Ever. Irish green + white, clean/modern, Inter typeface.
 
 ## Contact

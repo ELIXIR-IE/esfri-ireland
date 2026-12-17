@@ -1,15 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmptyState from "../components/EmptyState.astro";
+import { DOCUMENT_ILLUSTRATION } from "../lib/icons";
 ---
 
 <BaseLayout title="Publications">
   <section class="section page-header-section">
-    <div class="container">
-      <h1>Publications</h1>
-      <p class="section-intro" style="margin-left:0;">
-        Papers, reports, and outputs related to IENN's work.
-      </p>
+    <div class="container hero-row">
+      <div class="hero-text">
+        <h1>Publications</h1>
+        <p class="section-intro" style="margin-left:0;">
+          Papers, reports, and outputs related to IENN's work.
+        </p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true" set:html={DOCUMENT_ILLUSTRATION} />
     </div>
   </section>
 

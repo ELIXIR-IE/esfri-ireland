@@ -67,7 +67,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section registry-controls">
     <div class="container">
       <details class="card legend-card">
         <summary class="legend-heading">Information about this registry</summary>
@@ -76,9 +76,9 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
             <div>
               <h3 class="legend-subheading">Engagement tiers</h3>
               <ul class="legend-list">
-                <li><strong>Engaged:</strong> founding and active IENN members.</li>
-                <li><strong>To Be Onboarded:</strong> Ireland is a member or prospective member, but the infrastructure isn't in IENN yet.</li>
-                <li><strong>Not a Member:</strong> Ireland has no current membership.</li>
+                <li><span class="badge badge-tier-engaged">Engaged</span> founding/active IENN members.</li>
+                <li><span class="badge badge-tier-to-be-onboarded">To Be Onboarded</span> Ireland is a member or prospective member, but the infrastructure isn't in IENN yet.</li>
+                <li><span class="badge badge-tier-not-member">Not a Member</span> Ireland has no current membership.</li>
               </ul>
             </div>
             <div>
@@ -94,7 +94,8 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
               <h3 class="legend-subheading">Distributed vs Single-sited</h3>
               <p class="legend-text">
                 <strong>Distributed</strong> infrastructures operate across multiple
-                national nodes, so Ireland can host one.{" "}
+                national nodes/outstations. This is the structure that matters most
+                for Ireland, since it's how an Irish outstation becomes possible at all.{" "}
                 <strong>Single-sited</strong> infrastructures have one physical location
                 elsewhere in Europe.
               </p>
@@ -119,12 +120,20 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       </div>
       <p id="result-count" class="result-count"></p>
 
-      {tiers.map((tier) => (
-        <div class={`tier-section tier-section-${tier.key}`} data-tier-section={tier.key}>
+    </div>
+  </section>
+
+  {tiers.map((tier) => (
+    <section class={`tier-section tier-section-${tier.key}`} data-tier-section={tier.key}>
+      <div class="tier-bar">
+        <div class="container">
           <h2 class="tier-heading">
-            {tier.label}
+            {tier.label} (<span data-tier-count>{entries.filter((e) => e.tier === tier.key).length}</span>)
           </h2>
           <p class="tier-intro">{tier.intro}</p>
+        </div>
+      </div>
+      <div class="container tier-body">
 
           <div class="grid grid-3 members-grid">
             {entries
@@ -150,6 +159,11 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
                     ) : (
                       <div class="org-logo org-logo-fallback" aria-hidden="true">{initials(entry.name)}</div>
                     )}
+                    <span
+                      class:list={["mail-dot", entry.email && "mail-dot-active"]}
+                      title={entry.email ? `Contact: ${entry.email}` : "No contact email listed yet"}
+                      aria-label={entry.email ? `Contact email available for ${entry.name}` : `No contact email listed yet for ${entry.name}`}
+                    ></span>
                   </div>
                   <h3 class="org-name">{entry.name}</h3>
                   {entry.full_name && <p class="org-fullname">{entry.full_name}</p>}
@@ -157,7 +171,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
                   
                   {entry.national_node && (
                     <div class="org-national-node">
-                      <span>National node:{" "}</span>
+                      <span class="national-node-label">National node</span>
                       {entry.national_node.website ? (
                         <a 
                           href={entry.national_node.website} 
@@ -166,6 +180,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
                           class="national-node-link"
                         >
                           {entry.national_node.name}
+                          <svg class="external-icon" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         </a>
                       ) : (
                         <span class="national-node-link">{entry.national_node.name}</span>
@@ -173,17 +188,17 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
                     </div>
                   )}
 
-                  {entry.email && (
-                    <a class="org-email" href={`mailto:${entry.email}`}>{entry.email}</a>
-                  )}
-                  <p class="org-meta">{[entry.domain, entry.roadmap_status, entry.site_structure].filter(Boolean).join(", ")}</p>
+                  <div class="org-meta">
+                    <span class="badge badge-domain">{entry.domain}</span>
+                    {entry.roadmap_status && <span class="badge badge-outline">{entry.roadmap_status}</span>}
+                    {entry.site_structure && <span class="badge badge-outline">{entry.site_structure}</span>}
+                  </div>
                 </div>
               ))}
           </div>
-        </div>
-      ))}
-    </div>
-  </section>
+      </div>
+    </section>
+  ))}
 
   <script>
     const domainFilter = document.querySelector<HTMLSelectElement>("#domain-filter");
@@ -191,7 +206,7 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     const clearBtn = document.querySelector<HTMLButtonElement>("#filter-clear");
     const resultCount = document.querySelector<HTMLParagraphElement>("#result-count");
     const cards = Array.from(document.querySelectorAll<HTMLDivElement>(".org-card"));
-    const tierSections = Array.from(document.querySelectorAll<HTMLDivElement>("[data-tier-section]"));
+    const tierSections = Array.from(document.querySelectorAll<HTMLElement>("[data-tier-section]"));
 
     function applyFilters() {
       const domain = domainFilter?.value ?? "";
@@ -207,10 +222,12 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       });
 
       tierSections.forEach((section) => {
-        const anyVisible = Array.from(section.querySelectorAll<HTMLDivElement>(".org-card")).some(
+        const shown = Array.from(section.querySelectorAll<HTMLDivElement>(".org-card")).filter(
           (c) => c.style.display !== "none"
-        );
-        section.style.display = anyVisible ? "" : "none";
+        ).length;
+        section.style.display = shown ? "" : "none";
+        const count = section.querySelector("[data-tier-count]");
+        if (count) count.textContent = String(shown);
       });
 
       if (resultCount) {
@@ -237,10 +254,24 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
 
     .legend-heading {
       margin-bottom: 0;
-      font-size: var(--fs-h4);
-      font-weight: 600;
+      font-size: var(--fs-h2);
+      font-weight: 700;
       color: var(--color-heading);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .legend-heading::before {
+      content: "▶";
+      font-size: 1rem;
+      color: var(--color-accent);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .legend-heading::before {
+      transform: rotate(90deg);
     }
 
     .legend-content {
@@ -322,26 +353,53 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       margin-bottom: var(--space-5);
     }
 
-    .tier-section {
-      margin-top: var(--space-7);
+    .registry-controls {
+      padding: var(--space-6) 0;
     }
 
-    .tier-section:first-of-type {
-      margin-top: var(--space-4);
+    .tier-bar {
+      padding: var(--space-5) 0;
+      color: #fff;
+    }
+
+    .tier-section-engaged .tier-bar {
+      background: var(--color-green-800);
+    }
+
+    .tier-section-to_be_onboarded .tier-bar {
+      background: var(--color-blue-800);
+    }
+
+    .tier-section-not_member .tier-bar {
+      background: var(--color-slate-600);
+    }
+
+    .tier-section-engaged {
+      background: var(--color-tier-engaged);
+    }
+
+    .tier-section-to_be_onboarded {
+      background: var(--color-tier-onboard);
+    }
+
+    .tier-section-not_member {
+      background: var(--color-tier-notmember);
     }
 
     .tier-heading {
-      margin-bottom: var(--space-2);
+      margin-bottom: var(--space-1);
+      color: #fff;
     }
 
     .tier-intro {
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-5);
+      color: #fff;
+      margin-bottom: 0;
       max-width: 760px;
     }
 
-    .members-grid {
-      margin-top: var(--space-4);
+    .tier-body {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-7);
     }
 
     .org-card {
@@ -391,6 +449,19 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       letter-spacing: 0.02em;
     }
 
+    .mail-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-border);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .mail-dot-active {
+      background: var(--color-green-600);
+    }
+
     .org-name {
       margin-bottom: 0;
       font-size: 1.1rem;
@@ -408,30 +479,91 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       flex-grow: 1;
     }
 
+    .national-node-label {
+      font-size: var(--fs-small);
+      color: var(--color-text-muted);
+    }
+
     .org-national-node {
       position: relative;
       z-index: 2;
-      font-size: var(--fs-small);
-    }
-
-    .org-national-node span:first-child {
-      white-space: pre;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--color-border);
     }
 
     .national-node-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-weight: 600;
+      color: var(--color-link);
+      font-size: 1rem;
+      transition: color 0.2s ease;
     }
-
-    .org-email {
-      position: relative;
-      z-index: 2;
-      font-size: var(--fs-small);
+    
+    a.national-node-link:hover {
+      color: var(--color-accent);
+      text-decoration: none;
     }
 
     .org-meta {
-      margin: 0;
-      color: var(--color-text-muted);
+      margin-top: auto;
+      padding-top: var(--space-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
       font-size: var(--fs-small);
+      font-weight: 700;
+      padding: 0.2em 0.7em;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-domain {
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      font-weight: 600;
+      text-transform: none;
+    }
+
+    .badge-outline {
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      font-weight: 600;
+      text-transform: none;
+    }
+
+    .badge-tier-engaged {
+      background: var(--color-badge-engaged-bg);
+      color: var(--color-badge-engaged-text);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .badge-tier-to-be-onboarded {
+      background: var(--color-badge-onboard-bg);
+      color: var(--color-badge-onboard-text);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .badge-tier-not-member {
+      background: var(--color-badge-notmember-bg);
+      color: var(--color-badge-notmember-text);
+      text-transform: uppercase;
+      font-size: 0.7rem;
     }
   </style>
 </BaseLayout>

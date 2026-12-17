@@ -746,7 +746,8 @@
   website: "https://www.marinerg-i.eu/"
   logo: img/logos/marinerg-i.svg
   logo_is_white: true  # shown on a dark background
-  email: marinergi@ucc.ie
+  email: null
+  people_page_email: marinergi@ucc.ie  # shown on the People page only
 
 - id: metrofood-ri
   name: METROFOOD-RI

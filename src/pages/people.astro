@@ -3,6 +3,7 @@ import yaml from "js-yaml";
 import rawYaml from "../data/people.yaml?raw";
 import rawEsfris from "../data/esfris.yaml?raw";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PEOPLE_ILLUSTRATION } from "../lib/icons";
 
 interface Person {
   name: string;
@@ -21,13 +22,14 @@ const esfris = yaml.load(rawEsfris) as {
   name: string;
   domain: string;
   tier: string;
-  email: string | null;
+  people_page_email?: string;
 }[];
 
 const groupOrder = [...new Set(people.map((p) => p.esfri))].sort((a, b) => a.localeCompare(b));
 const groups = groupOrder.map((esfri) => ({
   esfri,
-  email: esfris.find((e) => e.id === people.find((p) => p.esfri === esfri)!.ri)?.email,
+  domain: people.find((p) => p.esfri === esfri)!.domain,
+  email: esfris.find((e) => e.id === people.find((p) => p.esfri === esfri)!.ri)?.people_page_email,
   people: people
     .filter((p) => p.esfri === esfri)
     .sort((a, b) => a.name.localeCompare(b.name)),
@@ -42,15 +44,18 @@ const issueUrl =
 
 <BaseLayout title="People" description="IENN's active members, grouped by node.">
   <section class="section page-header-section">
-    <div class="container">
-      <h1>People</h1>
-      <p class="section-intro" style="margin-left:0;">
-        IENN's active members, grouped by node.
-      </p>
+    <div class="container hero-row">
+      <div class="hero-text">
+        <h1>People</h1>
+        <p class="section-intro" style="margin-left:0;">
+          IENN's active members, grouped by node.
+        </p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true" set:html={PEOPLE_ILLUSTRATION} />
     </div>
   </section>
 
-  <section class="section">
+  <section class="section people-controls">
     <div class="container">
       <div class="registry-filters card">
         <div class="filter-field">
@@ -61,11 +66,15 @@ const issueUrl =
           </select>
         </div>
       </div>
+    </div>
+  </section>
 
-      {groups.map((group) => (
-        <div class="people-group" data-people-group={group.esfri}>
+  {groups.map((group, i) => (
+    <section class:list={["section", "people-group", i % 2 === 0 && "section-subtle"]} data-people-group={group.esfri}>
+      <div class="container">
           <h2 class="people-group-heading">
             {group.esfri}
+            <span class="people-group-domain">{group.domain}</span>
           </h2>
           {group.email && (
             <p>General contact: <a href={`mailto:${group.email}`}>{group.email}</a></p>
@@ -73,37 +82,66 @@ const issueUrl =
           <div class="grid people-grid">
             {group.people.map((person) => (
               <div class="card person-card" data-esfri={person.esfri}>
+                <div class="person-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8v1H4v-1Z"></path>
+                  </svg>
+                </div>
                 <h3 class="person-name">{person.name}</h3>
                 <p class="person-role">{person.role}</p>
-                <p class="person-institute">{person.institute}</p>
-                <a class="person-mail" href={`mailto:${person.email}`}>{person.email}</a>
+                <div class="person-affiliations">
+                  <span class="badge badge-esfri">{person.esfri}</span>
+                  <span class="badge badge-institute">{person.institute}</span>
+                </div>
+                <a
+                  class="person-mail"
+                  href={`mailto:${person.email}`}
+                  title={person.email}
+                  aria-label={`Email ${person.name} (${person.email})`}
+                >
+                  <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 6-10 7L2 6"></path>
+                  </svg>
+                </a>
               </div>
             ))}
           </div>
-        </div>
-      ))}
+      </div>
+    </section>
+  ))}
 
-      {awaitingContact.length > 0 && (
-        <div class="people-group" id="awaiting-contact">
+  {awaitingContact.length > 0 && (
+    <section class:list={["section", "people-group", groups.length % 2 === 0 && "section-subtle"]} id="awaiting-contact">
+      <div class="container">
           <h2 class="people-group-heading">Contacts to be confirmed</h2>
           <p class="awaiting-intro">
-            Ireland is a member or prospective member of these infrastructures. Their Irish contacts
-            will be added here once confirmed.
+            Ireland is a member or prospective member of these infrastructures.
+            Their Irish contacts will be added here once confirmed.
           </p>
-          <ul>
-            {awaitingContact.map((e) => <li>{e.name} ({e.domain})</li>)}
+          <ul class="awaiting-list">
+            {awaitingContact.map((e) => (
+              <li class="card awaiting-item">
+                <strong>{e.name}</strong>
+                <span>{e.domain}</span>
+              </li>
+            ))}
           </ul>
-        </div>
-      )}
+      </div>
+    </section>
+  )}
 
-      <div>
-        <h2>Add or update a person</h2>
+  <section class:list={["section", "people-group", groups.length % 2 === 1 && "section-subtle"]}>
+    <div class="container">
+      <div class="card callout people-callout">
+        <h2>Not listed here, or need an update?</h2>
         <p>
           If you work with one of these infrastructures in Ireland and aren't listed, or your
-          details need updating, let us know on GitHub.
+          details need updating, let us know via GitHub.
         </p>
         <a class="btn btn-primary" href={issueUrl} target="_blank" rel="noopener">
-          Open the form on GitHub
+          Add or update a person
         </a>
       </div>
     </div>
@@ -112,9 +150,9 @@ const issueUrl =
   <script>
     const esfriFilter = document.querySelector<HTMLSelectElement>("#esfri-filter");
     const cards = Array.from(document.querySelectorAll<HTMLDivElement>(".person-card"));
-    const groupSections = Array.from(document.querySelectorAll<HTMLDivElement>("[data-people-group]"));
+    const groupSections = Array.from(document.querySelectorAll<HTMLElement>("[data-people-group]"));
 
-    const awaitingSection = document.querySelector<HTMLDivElement>("#awaiting-contact");
+    const awaitingSection = document.querySelector<HTMLElement>("#awaiting-contact");
 
     function applyFilter() {
       const esfri = esfriFilter?.value ?? "";
@@ -143,7 +181,6 @@ const issueUrl =
       flex-wrap: wrap;
       gap: var(--space-4);
       align-items: flex-end;
-      margin-bottom: var(--space-6);
       background: var(--color-bg-subtle);
     }
 
@@ -175,8 +212,12 @@ const issueUrl =
       outline: none;
     }
 
+    .people-controls {
+      padding: var(--space-6) 0;
+    }
+
     .people-group {
-      margin-bottom: var(--space-7);
+      padding: var(--space-6) 0 var(--space-7);
     }
 
     .people-group-heading {
@@ -186,16 +227,38 @@ const issueUrl =
       margin-bottom: var(--space-4);
     }
 
+    .people-group-domain {
+      font-size: var(--fs-small);
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
     .people-grid {
       margin-top: var(--space-4);
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, 240px);
+      justify-content: start;
     }
 
     .person-card {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-1);
+      align-items: center;
+      text-align: center;
+      gap: var(--space-2);
+      width: 240px;
+    }
+
+    .person-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--color-bg-subtle);
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-3);
+      margin-bottom: var(--space-2);
     }
 
     .person-name {
@@ -203,21 +266,92 @@ const issueUrl =
       font-size: 1.1rem;
     }
 
-    .person-role,
-    .person-institute {
+    .person-role {
       color: var(--color-text-muted);
       font-size: var(--fs-small);
       margin-bottom: 0;
     }
 
+    .person-affiliations {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+      margin: var(--space-2) 0;
+    }
+
+    .badge-esfri {
+      background: var(--color-green-800);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .badge-institute {
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      font-weight: 600;
+      text-transform: none;
+    }
+
     .person-mail {
-      font-size: var(--fs-small);
-      overflow-wrap: anywhere;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--color-text-muted);
+      margin-top: var(--space-2);
+      border: 1px solid var(--color-border);
+    }
+
+    .person-mail:hover {
+      color: var(--color-accent-contrast);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .mail-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .awaiting-intro {
       color: var(--color-text-muted);
       max-width: 760px;
+    }
+
+    .awaiting-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .awaiting-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-4);
+    }
+
+    .awaiting-item span {
+      color: var(--color-text-muted);
+      font-size: var(--fs-small);
+    }
+
+    .people-callout {
+      border-left: 4px solid var(--color-accent);
+      background: var(--color-bg-subtle);
+    }
+
+    .people-callout h2 {
+      margin-bottom: var(--space-2);
     }
   </style>
 </BaseLayout>

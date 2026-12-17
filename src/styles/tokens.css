@@ -12,14 +12,22 @@
   --color-green-700: #14653f;
   --color-green-600: #169b62;
   --color-green-500: #1fae70;
-  --color-gray-600: #5b6b63;
+  --color-blue-800: #1d4468;
+  --color-slate-600: #4a5561;
+  --color-gray-600: #55635c;
   --color-gray-700: #465049;
 
   /* Semantic tokens (light mode default) */
   --color-bg: #ffffff;
   --color-bg-subtle: #f5f8f6;
   --color-surface: #ffffff;
-  --color-border: #e0e8e3;
+  --color-border: #cbd5d0;
+  --color-header-bg: #e3f0e9;     /* page header */
+  --color-band: #e1e8ef;          /* alternate sections */
+  --color-band-border: #c3cfdb;
+  --color-tier-engaged: #d9ebe1;  /* Members page groups */
+  --color-tier-onboard: #d8e4f0;
+  --color-tier-notmember: #e4e6e9;
   --color-text: #142620;
   --color-text-muted: var(--color-gray-600);
   --color-heading: #0a3d26;
@@ -28,6 +36,14 @@
   --color-link: var(--color-green-700);
   --color-nav-bg: var(--color-green-900);
   --color-nav-text: #ffffff;
+
+  /* Members registry tier badges */
+  --color-badge-engaged-bg: #e4f8f1;
+  --color-badge-engaged-text: #0d7a56;
+  --color-badge-onboard-bg: #fff4e0;
+  --color-badge-onboard-text: #a15c00;
+  --color-badge-notmember-bg: #f1f3f2;
+  --color-badge-notmember-text: #5b6b63;
 
   /* Type scale */
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -54,6 +70,7 @@
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(10, 61, 38, 0.08);
   --shadow-md: 0 6px 20px rgba(10, 61, 38, 0.1);
+  --shadow-lift: 0 10px 24px rgba(22, 155, 98, 0.25);
   --max-width: 1200px;
 }
 
@@ -62,11 +79,23 @@
     --color-bg: #0b1712;
     --color-bg-subtle: #10201a;
     --color-surface: #14261f;
-    --color-border: #23392f;
+    --color-border: #35505f;
+    --color-header-bg: #12291e;
+    --color-band: #16263a;
+    --color-band-border: #2c435c;
+    --color-tier-engaged: #103323;
+    --color-tier-onboard: #16283d;
+    --color-tier-notmember: #22282e;
     --color-text: #e7f2ec;
     --color-text-muted: #9fb6ab;
     --color-heading: #ffffff;
     --color-link: #4fd894;
+    --color-badge-engaged-bg: #0f3327;
+    --color-badge-engaged-text: #4fe3ae;
+    --color-badge-onboard-bg: #3a2a0c;
+    --color-badge-onboard-text: #f6b34d;
+    --color-badge-notmember-bg: #1c2b25;
+    --color-badge-notmember-text: #9fb6ab;
   }
 }
 
@@ -143,7 +172,14 @@ img {
 }
 
 .section-subtle {
-  background: var(--color-bg-subtle);
+  background: var(--color-band);
+  border-top: 1px solid var(--color-band-border);
+  border-bottom: 1px solid var(--color-band-border);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: var(--space-3);
 }
 
 .section-intro {
@@ -154,16 +190,17 @@ img {
   font-size: 1.1rem;
 }
 
-.prose {
-  max-width: 760px;
-}
-
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .grid {
@@ -197,6 +234,8 @@ img {
 .btn-primary:hover {
   background: var(--color-green-700);
   border-color: var(--color-green-700);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
   text-decoration: none;
 }
 
@@ -208,7 +247,104 @@ img {
 .btn-outline:hover {
   background: var(--color-accent);
   color: var(--color-accent-contrast);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
   text-decoration: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* Icon system: monoline SVGs sized via these utilities, coloured via
+   currentColor so they inherit whatever text colour surrounds them. */
+.icon-sm {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  flex-shrink: 0;
+  margin-bottom: var(--space-3);
+}
+
+.icon-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Two-column hero pattern: text left, a decorative illustration filling
+   the right-side deadspace, hidden on narrow viewports. Used on every
+   page's hero (Home, Publications, News, Events, People) — the
+   illustration itself differs per page (see src/lib/icons.ts). */
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-illustration {
+  flex-shrink: 0;
+  width: 260px;
+}
+
+.hero-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .hero-illustration {
+    display: none;
+  }
+}
+
+/* Icon-beside-heading pattern (section headings on Mailing List, About). */
+.section-heading-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.heading-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--color-accent);
+}
+
+.heading-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .divider {
@@ -234,8 +370,9 @@ img {
 /* ---- Page header (shared by every inner page) ---- */
 
 .page-header-section {
-  background: var(--color-bg-subtle);
-  padding-bottom: var(--space-6);
+  background: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-band-border);
+  padding: var(--space-7) 0 var(--space-6);
 }
 
 .page-header-section .section-intro {
