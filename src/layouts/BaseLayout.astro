@@ -12,8 +12,8 @@ const { title, description = "The Irish ESFRI Node Network (IENN), connecting Ir
 const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/members", label: "Members" },
-  { href: "/people", label: "People" },
+  { href: "/members", label: "Membership" },
+  { href: "/people", label: "People Registry" },
   { href: "/mailing-list", label: "Mailing List" },
   { href: "/publications", label: "Publications" },
   { href: "/news-events", label: "News & Events" },
@@ -163,7 +163,7 @@ function isActive(href: string) {
         justify-content: flex-end;
       }
 
-      @media (min-width: 1080px) {
+      @media (min-width: 1240px) {
         .primary-nav {
           justify-content: flex-start;
           margin-left: var(--space-6);
@@ -238,8 +238,16 @@ function isActive(href: string) {
         top: 7px;
       }
 
-      @media (max-width: 860px) {
+      /* Keep every link on one line until the menu button takes over */
+      @media (max-width: 1239px) {
+        .nav-links {
+          gap: var(--space-4);
+        }
+      }
+
+      @media (max-width: 1119px) {
         .nav-toggle {
+          margin-left: auto;
           display: inline-flex;
         }
 
