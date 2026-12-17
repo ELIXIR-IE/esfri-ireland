@@ -1,6 +1,7 @@
 /*
  * Design tokens for the IENN.ie site.
- * Irish green + white, clean/modern — no orange.
+ * Irish green + white, clean/modern. No orange, except the amber of the
+ * "To Be Onboarded" badge and its section on the Members page.
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
@@ -12,7 +13,6 @@
   --color-green-700: #14653f;
   --color-green-600: #169b62;
   --color-green-500: #1fae70;
-  --color-teal-700: #17746b;
   --color-sage-600: #56695f;
   --color-gray-600: #55635c;
   --color-gray-700: #465049;
@@ -26,7 +26,9 @@
   --color-band: #edf3ef;          /* alternate sections */
   --color-band-border: #c6d6cc;
   --color-tier-engaged: #dcece3;  /* Members page groups */
-  --color-tier-onboard: #dbefec;
+  --color-tier-onboard: #fff4e0;  /* same amber as the badge */
+  --color-tier-onboard-bar: #a15c00;
+  --color-tier-onboard-bar-text: #ffffff;
   --color-tier-notmember: #ebefec;
   --color-text: #142620;
   --color-text-muted: var(--color-gray-600);
@@ -85,7 +87,9 @@
     --color-band: #13241c;
     --color-band-border: #2b4739;
     --color-tier-engaged: #103323;
-    --color-tier-onboard: #0f2f2c;
+    --color-tier-onboard: #1f180b;
+    --color-tier-onboard-bar: #3a2a0c;
+    --color-tier-onboard-bar-text: #f6b34d;
     --color-tier-notmember: #1b2520;
     --color-text: #e7f2ec;
     --color-text-muted: #9fb6ab;

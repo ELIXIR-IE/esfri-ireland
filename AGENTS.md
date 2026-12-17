@@ -96,7 +96,8 @@ docker run --rm -v "$(pwd):/app" -w /app node:22-slim rm -rf .astro dist
 - Keep the icons, page illustrations, badges and card layout. No small labels
   above headings, and no em dashes in page text.
 - Keep sections clearly separated with their own full-width backgrounds.
-- No orange. Ever. Irish green + white, clean/modern, Inter typeface.
+- No orange, except the amber of the "To Be Onboarded" badge and its
+  matching section on the Members page. Irish green + white, clean/modern, Inter typeface.
 
 ## Contact
 
