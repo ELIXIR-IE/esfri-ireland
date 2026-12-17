@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { ICONS } from "../lib/icons";
 
 const listservAddress = "LISTSERV@LISTSERV.HEANET.IE";
 const listName = "ESFRI-IRELAND";
@@ -15,12 +14,10 @@ const heanetPageUrl = `https://listserv.heanet.ie/cgi-bin/wa?A0=${listName}`;
 <BaseLayout title="Mailing List" description="How to subscribe to the ESFRI Ireland mailing list.">
   <section class="section page-header-section">
     <div class="container">
-      <p class="eyebrow">Stay in touch</p>
       <h1>Mailing List</h1>
       <p class="section-intro" style="margin-left:0;">
         The ESFRI Ireland mailing list (<code>{listAddress}</code>) is the
-        primary channel for IENN news, events, and coordination across
-        Ireland's ESFRI-facing community.
+        main channel for IENN news and events.
       </p>
     </div>
   </section>
@@ -31,7 +28,7 @@ const heanetPageUrl = `https://listserv.heanet.ie/cgi-bin/wa?A0=${listName}`;
 
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="section-heading-icon"><span class="heading-icon" set:html={ICONS.envelope} />To subscribe via email</h3>
+          <h3>Subscribe by email</h3>
           <p>
             Send an email to <a href={`mailto:${listservAddress}`}>{listservAddress}</a> with
             the following as the body of the message (replace "Your Full Name"
@@ -44,9 +41,9 @@ const heanetPageUrl = `https://listserv.heanet.ie/cgi-bin/wa?A0=${listName}`;
         </div>
 
         <div class="card">
-          <h3 class="section-heading-icon"><span class="heading-icon" set:html={ICONS.link} />Or subscribe via the web</h3>
+          <h3>Subscribe on the web</h3>
           <p>
-            Alternatively, use HEAnet's Listserv web interface to subscribe,
+            Use HEAnet's Listserv web interface to subscribe,
             unsubscribe, or manage your subscription options.
           </p>
           <a class="btn btn-outline" href={heanetPageUrl} target="_blank" rel="noopener">
@@ -59,7 +56,7 @@ const heanetPageUrl = `https://listserv.heanet.ie/cgi-bin/wa?A0=${listName}`;
 
   <section class="section section-subtle">
     <div class="container">
-      <h2 class="section-heading-icon"><span class="heading-icon" set:html={ICONS.folder} />Google Drive</h2>
+      <h2>Google Drive</h2>
       <p>
         IENN maintains a shared Google Drive with a members area folder for
         internal documents, meeting notes, and shared resources. Access for
@@ -70,7 +67,7 @@ const heanetPageUrl = `https://listserv.heanet.ie/cgi-bin/wa?A0=${listName}`;
 
   <section class="section">
     <div class="container">
-      <h2 class="section-heading-icon"><span class="heading-icon" set:html={ICONS.headset} />Support</h2>
+      <h2>Support</h2>
       <p>
         Questions about the list or IENN more generally can be sent to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> or <a href={`mailto:${supportEmail2}`}>{supportEmail2}</a>.
       </p>

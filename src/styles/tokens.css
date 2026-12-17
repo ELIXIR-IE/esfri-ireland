@@ -29,14 +29,6 @@
   --color-nav-bg: var(--color-green-900);
   --color-nav-text: #ffffff;
 
-  /* Members registry tier badges */
-  --color-badge-engaged-bg: #e4f8f1;
-  --color-badge-engaged-text: #0d7a56;
-  --color-badge-onboard-bg: #fff4e0;
-  --color-badge-onboard-text: #a15c00;
-  --color-badge-notmember-bg: #f1f3f2;
-  --color-badge-notmember-text: #5b6b63;
-
   /* Type scale */
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --fs-h1: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
@@ -62,7 +54,6 @@
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(10, 61, 38, 0.08);
   --shadow-md: 0 6px 20px rgba(10, 61, 38, 0.1);
-  --shadow-lift: 0 10px 24px rgba(22, 155, 98, 0.25);
   --max-width: 1200px;
 }
 
@@ -76,12 +67,6 @@
     --color-text-muted: #9fb6ab;
     --color-heading: #ffffff;
     --color-link: #4fd894;
-    --color-badge-engaged-bg: #0f3327;
-    --color-badge-engaged-text: #4fe3ae;
-    --color-badge-onboard-bg: #3a2a0c;
-    --color-badge-onboard-text: #f6b34d;
-    --color-badge-notmember-bg: #1c2b25;
-    --color-badge-notmember-text: #9fb6ab;
   }
 }
 
@@ -161,11 +146,6 @@ img {
   background: var(--color-bg-subtle);
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: var(--space-3);
-}
-
 .section-intro {
   text-align: center;
   max-width: 720px;
@@ -174,14 +154,8 @@ img {
   font-size: 1.1rem;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: var(--space-2);
+.prose {
+  max-width: 760px;
 }
 
 .card {
@@ -190,11 +164,6 @@ img {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-md);
 }
 
 .grid {
@@ -228,8 +197,6 @@ img {
 .btn-primary:hover {
   background: var(--color-green-700);
   border-color: var(--color-green-700);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
   text-decoration: none;
 }
 
@@ -241,104 +208,7 @@ img {
 .btn-outline:hover {
   background: var(--color-accent);
   color: var(--color-accent-contrast);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
   text-decoration: none;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  padding: 0.2em 0.7em;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-}
-
-/* Icon system: monoline SVGs sized via these utilities, coloured via
-   currentColor so they inherit whatever text colour surrounds them. */
-.icon-sm {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.icon-lg {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-}
-
-.icon-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: #fff;
-  flex-shrink: 0;
-  margin-bottom: var(--space-3);
-}
-
-.icon-badge svg {
-  width: 30px;
-  height: 30px;
-}
-
-/* Two-column hero pattern: text left, a decorative illustration filling
-   the right-side deadspace, hidden on narrow viewports. Used on every
-   page's hero (Home, Publications, News, Events, People) — the
-   illustration itself differs per page (see src/lib/icons.ts). */
-.hero-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-7);
-}
-
-.hero-text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.hero-illustration {
-  flex-shrink: 0;
-  width: 260px;
-}
-
-.hero-illustration svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 900px) {
-  .hero-illustration {
-    display: none;
-  }
-}
-
-/* Icon-beside-heading pattern (section headings on Mailing List, About). */
-.section-heading-icon {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.heading-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  color: var(--color-accent);
-}
-
-.heading-icon svg {
-  width: 100%;
-  height: 100%;
 }
 
 .divider {

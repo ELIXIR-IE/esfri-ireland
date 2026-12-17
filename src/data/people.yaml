@@ -1,12 +1,21 @@
-# People behind IENN's founding ESFRI nodes.
+# People behind IENN's engaged ESFRI nodes.
 #
 # Source: ESFRI-Ireland mailing list membership sheet (2026-07-19).
 # `esfri` is the node/list-group code as given in that sheet (ELIXIR-IE,
-# DARIAH-IE, ISSDA — ISSDA being the Irish node of CESSDA-ERIC).
+# DARIAH-IE, ISSDA — ISSDA being the Irish node of CESSDA-ERIC), or the
+# infrastructure's name where there is no separate Irish node name.
+# `ri` is the matching `id` in esfris.yaml. Infrastructures Ireland belongs to
+# that have nobody here are listed on the People page as "to be confirmed".
+#
+# Role sources for the marine infrastructures (checked 2026-12-17):
+#   Euro-Argo  - https://euro-argo.eu/About-us/The-Governance
+#   EMSO       - http://emso.eu/wp-content/uploads/2020/06/SmartLobster-project_final_26June2020.pdf
+#   MARINERG-i - https://ucc.ie/en/sefs/news/2023/strengthening-europes-leadership-in-offshore-renewable-energy.html
 
 - name: Gavin Farrell
   email: gavin.farrell@ul.ie
   esfri: ELIXIR-IE
+  ri: elixir
   domain: Life science data
   institute: UL
   role: Coordination - Node Coordinator
@@ -14,6 +23,7 @@
 - name: Aedín Culhane
   email: aedin.culhane@ul.ie
   esfri: ELIXIR-IE
+  ri: elixir
   domain: Life science data
   institute: UL
   role: Lead - Head of Node
@@ -21,6 +31,7 @@
 - name: Maria Doyle
   email: maria.doyle@ul.ie
   esfri: ELIXIR-IE
+  ri: elixir
   domain: Life science data
   institute: UL
   role: Training lead - Training Coordinator
@@ -28,6 +39,7 @@
 - name: Laura Whelan
   email: laurawhelan@rcsi.ie
   esfri: ELIXIR-IE
+  ri: elixir
   domain: Life science data
   institute: RCSI
   role: Deputy lead - Deputy Head of Node
@@ -35,6 +47,7 @@
 - name: Pilib Ó Broin
   email: pilib.obroin@universityofgalway.ie
   esfri: ELIXIR-IE
+  ri: elixir
   domain: Life science data
   institute: UG
   role: Deputy lead - Deputy Head of Node
@@ -42,6 +55,7 @@
 - name: Jennifer Edmond
   email: EDMONDJ@tcd.ie
   esfri: DARIAH-IE
+  ri: dariah-eric
   domain: Digital Humanities
   institute: TCD
   role: National Coordinator
@@ -49,6 +63,7 @@
 - name: Joan Murphy
   email: joan.y.murphy@tcd.ie
   esfri: DARIAH-IE
+  ri: dariah-eric
   domain: Digital Humanities
   institute: TCD
   role: National Manager
@@ -56,6 +71,7 @@
 - name: Arlene Healy
   email: arlene.healy@ucd.ie
   esfri: ISSDA
+  ri: cessda-eric
   domain: Social Science data
   institute: UCD
   role: Lead
@@ -63,6 +79,39 @@
 - name: Vanessa Buckley
   email: vanessa.r.buckley@ucd.ie
   esfri: ISSDA
+  ri: cessda-eric
   domain: Social Science data
   institute: UCD
   role: Data Manager
+
+- name: Alan Berry
+  email: alan.berry@marine.ie
+  esfri: EMSO-ERIC
+  ri: emso-eric
+  domain: Ocean observation
+  institute: Marine Institute
+  role: Research Infrastructure Manager
+
+- name: Alan Berry
+  email: alan.berry@marine.ie
+  esfri: EURO-ARGO ERIC
+  ri: euro-argo-eric
+  domain: Ocean observation
+  institute: Marine Institute
+  role: Council Delegate for Ireland
+
+- name: Jimmy Murphy
+  email: jimmy.murphy@ucc.ie
+  esfri: MARINERG-i
+  ri: marinerg-i
+  domain: Offshore renewable energy
+  institute: UCC
+  role: Project Coordinator
+
+- name: Fiona Devoy McAuliffe
+  email: f.devoymcauliffe@ucc.ie
+  esfri: MARINERG-i
+  ri: marinerg-i
+  domain: Offshore renewable energy
+  institute: UCC
+  role: Project Manager

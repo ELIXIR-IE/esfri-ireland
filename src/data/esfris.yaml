@@ -363,8 +363,9 @@
   tier: engaged
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.marine.ie/"
-  logo: img/logos/emso-eric.gif
+  website: "https://emso.eu/"
+  logo: img/logos/emso-eric.png
+  logo_is_white: true  # shown on a dark background
   email: null
 
 - id: epos-eric
@@ -533,6 +534,7 @@
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.euro-argo.eu/"
   logo: img/logos/euro-argo-eric.png
+  logo_is_white: true  # shown on a dark background
   email: null
 
 - id: euro-bioimaging-eric
@@ -743,6 +745,7 @@
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.marinerg-i.eu/"
   logo: img/logos/marinerg-i.svg
+  logo_is_white: true  # shown on a dark background
   email: null
 
 - id: metrofood-ri

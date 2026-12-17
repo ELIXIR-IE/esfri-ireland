@@ -1,4 +1,4 @@
-# IENN — Irish ESFRI Node Network
+# Irish ESFRI Node Network (IENN)
 
 [![Deploy site to GitHub Pages](https://github.com/ELIXIR-IE/esfri-ireland/actions/workflows/deploy.yml/badge.svg)](https://github.com/ELIXIR-IE/esfri-ireland/actions/workflows/deploy.yml)
 
