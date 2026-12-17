@@ -16,18 +16,25 @@ interface Person {
 
 const people = yaml.load(rawYaml) as Person[];
 
+const esfris = yaml.load(rawEsfris) as {
+  id: string;
+  name: string;
+  domain: string;
+  tier: string;
+  email: string | null;
+}[];
+
 const groupOrder = [...new Set(people.map((p) => p.esfri))].sort((a, b) => a.localeCompare(b));
 const groups = groupOrder.map((esfri) => ({
   esfri,
+  email: esfris.find((e) => e.id === people.find((p) => p.esfri === esfri)!.ri)?.email,
   people: people
     .filter((p) => p.esfri === esfri)
     .sort((a, b) => a.name.localeCompare(b.name)),
 }));
 
 const covered = new Set(people.map((p) => p.ri));
-const awaitingContact = (
-  yaml.load(rawEsfris) as { id: string; name: string; domain: string; tier: string }[]
-).filter((e) => e.tier !== "not_member" && !covered.has(e.id));
+const awaitingContact = esfris.filter((e) => e.tier !== "not_member" && !covered.has(e.id));
 
 const issueUrl =
   "https://github.com/ELIXIR-IE/esfri-ireland/issues/new?template=person_listing.yml";
@@ -60,6 +67,9 @@ const issueUrl =
           <h2 class="people-group-heading">
             {group.esfri}
           </h2>
+          {group.email && (
+            <p>General contact: <a href={`mailto:${group.email}`}>{group.email}</a></p>
+          )}
           <div class="grid people-grid">
             {group.people.map((person) => (
               <div class="card person-card" data-esfri={person.esfri}>
@@ -77,7 +87,7 @@ const issueUrl =
         <div class="people-group" id="awaiting-contact">
           <h2 class="people-group-heading">Contacts to be confirmed</h2>
           <p class="awaiting-intro">
-            Ireland takes part in these infrastructures, and their Irish contacts
+            Ireland is a member or prospective member of these infrastructures. Their Irish contacts
             will be added here once confirmed.
           </p>
           <ul>
