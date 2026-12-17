@@ -37,8 +37,8 @@ suite exists.
   these instead of inventing new one-off styles; page-specific CSS lives in
   a `<style>` block at the bottom of that page's `.astro` file.
 - `src/data/esfris.yaml` — structured data behind the Members registry
-  (`src/pages/members.astro`). One entry per ESFRI Research Infrastructure
-  or EIRO. See the comment block at the top of that file for the field
+  (`src/pages/members.astro`). One entry per ESFRI Research
+  Infrastructure (EIROs such as CERN or EMBL are deliberately left out). See the comment block at the top of that file for the field
   schema and the `tier` enum. **Never fabricate a `website`, `logo`, or
   `email` value** — leave it `null` if it hasn't been confidently verified
   (this project has a hard rule against guessed/hallucinated URLs). Logo

@@ -1,21 +1,21 @@
-# ESFRI Research Infrastructures + EIROs, and Ireland's engagement with IENN.
+# ESFRI Research Infrastructures, and Ireland's engagement with IENN.
 #
 # Source: "Mapping of ESFRI Research Infrastructures and Irish Membership
 # Status" (Gavin Farrell, University of Limerick & ELIXIR-Ireland, v1,
 # 3 Aug 2025), originally an appendix to the EOSC Ireland (v2) paper.
 #
 # tier:
-#   engaged          - founding/active IENN grassroots forum member
-#   to_be_onboarded  - Ireland has ESFRI membership/links, not yet in IENN
-#   not_member       - Ireland is not a member of this ESFRI RI/EIRO
+#   engaged          - founding/active/onboarded IENN grassroots forum member
+#   to_be_onboarded  - Ireland is a member of this ESFRI RI, not yet in IENN
+#   not_member       - Ireland is not a member of this ESFRI RI (this includes
+#                      observer status, planned membership or project links)
 #
 # roadmap_status (Project | Landmark) and site_structure (Distributed |
 # Single-sited) come from the ESFRI Roadmap 2021 catalogue
 # (https://roadmap2021.esfri.eu/projects-and-landmarks/view-the-table/).
 # DISCLAIMER: that roadmap is from 2021 and may be out of date for newer
 # or since-reclassified infrastructures — treat these two fields as
-# indicative, not authoritative, and null for EIROs (not an ESFRI
-# classification). Distributed infrastructures are the ones where Ireland
+# indicative, not authoritative. Distributed infrastructures are the ones where Ireland
 # could realistically host a node/outstation, which is why this matters
 # for IENN specifically.
 #
@@ -30,7 +30,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Member
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.actris.eu/"
@@ -45,7 +44,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.anaee.eu/"
@@ -58,9 +56,8 @@
   description: A pan-European RI of biobanks and biomolecular resources.
   domain: Life Sciences
   eosc_cluster: EOSC-Life
-  ireland_status: Roadmap for membership
-  tier: to_be_onboarded
-  category: esfri
+  ireland_status: Not a member
+  tier: not_member
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.bbmri-eric.eu/"
@@ -75,7 +72,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ceric-eric.eu/"
@@ -90,7 +86,6 @@
   eosc_cluster: SSHOC
   ireland_status: Member (via ISSDA)
   tier: engaged
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.cessda.eu/"
@@ -108,7 +103,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.clarin.eu/"
@@ -123,7 +117,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Member
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ctao.org/"
@@ -138,7 +131,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://danubius-ri.eu/"
@@ -153,7 +145,6 @@
   eosc_cluster: SSHOC
   ireland_status: Member (via DARIAH-IE)
   tier: engaged
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.dariah.eu/"
@@ -171,7 +162,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.dissco.eu/"
@@ -184,9 +174,8 @@
   description: Supports the translation of scientific discoveries into new health products.
   domain: Life Sciences
   eosc_cluster: EOSC-Life
-  ireland_status: Not a member but some project links
-  tier: to_be_onboarded
-  category: esfri
+  ireland_status: Not a member
+  tier: not_member
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://eatris.eu/"
@@ -201,7 +190,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://eccsel.eu/"
@@ -216,7 +204,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Member (via HRB-NCTO)
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://ecrin.org/"
@@ -231,7 +218,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ehri-project.eu/"
@@ -246,7 +232,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://eirene.eu/"
@@ -261,7 +246,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://eiscat.se/eiscat_3d/"
@@ -276,7 +260,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.eli-laser.eu/"
@@ -291,7 +274,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Member (via ELIXIR-Ireland)
   tier: engaged
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://elixir-europe.org/"
@@ -309,7 +291,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Member (through ESO)
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://elt.eso.org/"
@@ -324,7 +305,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://elter-ri.eu/"
@@ -339,7 +319,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.embrc.eu/"
@@ -354,7 +333,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://emfl.eu/"
@@ -369,7 +347,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://emphasis.plant-phenotyping.eu/"
@@ -383,8 +360,7 @@
   domain: Environment
   eosc_cluster: ENVRI-FAIR
   ireland_status: Member (via Marine Institute)
-  tier: to_be_onboarded
-  category: esfri
+  tier: engaged
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.marine.ie/"
@@ -397,9 +373,8 @@
   description: An RI for data and services to advance our understanding of the solid Earth.
   domain: Environment
   eosc_cluster: ENVRI-FAIR
-  ireland_status: Included in the integration plan
-  tier: to_be_onboarded
-  category: esfri
+  ireland_status: Not a member
+  tier: not_member
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.epos-eu.org/"
@@ -414,7 +389,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://erinha.eu/"
@@ -429,7 +403,6 @@
   eosc_cluster: SSHOC
   ireland_status: Member
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.europeansocialsurvey.org/"
@@ -444,7 +417,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.esrf.fr/"
@@ -459,7 +431,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://est-east.eu/"
@@ -474,7 +445,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Member (via UCC)
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ucc.ie/en/susferm/"
@@ -489,7 +459,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.eu-openscreen.eu/"
@@ -504,7 +473,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.eupraxia-facility.org/"
@@ -519,7 +487,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://ess.eu/"
@@ -534,7 +501,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.xfel.eu/"
@@ -549,7 +515,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://eu-solaris.eu/"
@@ -563,8 +528,7 @@
   domain: Environment
   eosc_cluster: ENVRI-FAIR
   ireland_status: Member
-  tier: to_be_onboarded
-  category: esfri
+  tier: engaged
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.euro-argo.eu/"
@@ -579,7 +543,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.eurobioimaging.eu/"
@@ -594,7 +557,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://fair-center.eu/"
@@ -609,7 +571,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://fcc.web.cern.ch/"
@@ -624,7 +585,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ggp-i.org/"
@@ -639,7 +599,6 @@
   eosc_cluster: SSHOC
   ireland_status: Member, Co-coordinated by Ireland (UCD)
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.guidecohort.eu/"
@@ -654,7 +613,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Access through CERN membership
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://hilumilhc.web.cern.ch/"
@@ -669,7 +627,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.iagos.org/"
@@ -682,9 +639,8 @@
   description: A network of stations to measure greenhouse gas fluxes and concentrations.
   domain: Environment
   eosc_cluster: ENVRI-FAIR
-  ireland_status: Observer
-  tier: to_be_onboarded
-  category: esfri
+  ireland_status: Not a member
+  tier: not_member
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.icos-cp.eu/"
@@ -699,7 +655,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://ifmif-dones.es/"
@@ -714,7 +669,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://instruct-eric.org/"
@@ -729,7 +683,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Member
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://project.isbe.eu/"
@@ -744,7 +697,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Single-sited  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://jhrreactor.com/en/home/"
@@ -759,7 +711,6 @@
   eosc_cluster: ESCAPE
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.km3net.org/"
@@ -774,7 +725,6 @@
   eosc_cluster: ENVRI-FAIR
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.lifewatch.eu/"
@@ -788,8 +738,7 @@
   domain: Energy
   eosc_cluster: PANOSC
   ireland_status: Coordinated by Ireland (MaREI, UCC)
-  tier: to_be_onboarded
-  category: esfri
+  tier: engaged
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.marinerg-i.eu/"
@@ -804,7 +753,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.metrofood.eu/"
@@ -819,7 +767,6 @@
   eosc_cluster: EOSC-Life
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.mirri-eric.eu/"
@@ -834,7 +781,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.operas-eu.org/"
@@ -849,7 +795,6 @@
   eosc_cluster: PANOSC
   ireland_status: Member (via ICHEC)
   tier: to_be_onboarded
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.ichec.ie/"
@@ -864,7 +809,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.resilience-ri.eu/"
@@ -879,7 +823,6 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Landmark  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://share-eric.eu/"
@@ -894,7 +837,6 @@
   eosc_cluster: PANOSC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://www.slices-ri.eu/"
@@ -909,116 +851,8 @@
   eosc_cluster: SSHOC
   ireland_status: Not a member
   tier: not_member
-  category: esfri
   roadmap_status: Project  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
   site_structure: Distributed  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
   website: "https://sobigdata.eu/"
   logo: img/logos/sobigdata-plus-plus.png
-  email: null
-
-# --- EIROs (Table 2) — related but not formally ESFRI ---
-
-- id: cern
-  name: CERN
-  full_name: European Organization for Nuclear Research
-  description: Operates the world's largest particle physics laboratory, probing the fundamental structure of the universe.
-  domain: Particle Physics
-  eosc_cluster: ESCAPE
-  ireland_status: Member
-  tier: to_be_onboarded
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://home.cern/"
-  logo: img/logos/cern.png
-  email: null
-
-- id: eurofusion
-  name: EUROfusion
-  full_name: European Consortium for the Development of Fusion Energy
-  description: Manages Europe's research roadmap to develop fusion energy as a clean and sustainable power source.
-  domain: Fusion Energy
-  eosc_cluster: ESCAPE
-  ireland_status: Member
-  tier: to_be_onboarded
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://euro-fusion.org/"
-  logo: img/logos/eurofusion.png
-  email: null
-
-- id: embl
-  name: EMBL
-  full_name: European Molecular Biology Laboratory
-  description: Conducts research in molecular biology and provides training and services to the scientific community.
-  domain: Life Sciences
-  eosc_cluster: EOSC-Life
-  ireland_status: Member
-  tier: to_be_onboarded
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.embl.org/"
-  logo: img/logos/embl.svg
-  email: null
-
-- id: esa
-  name: ESA
-  full_name: European Space Agency
-  description: Shapes the development of Europe's space capability and ensures that investment in space delivers benefits to citizens.
-  domain: Space Exploration
-  eosc_cluster: ESCAPE, ENVRI-FAIR
-  ireland_status: Member
-  tier: to_be_onboarded
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.esa.int/"
-  logo: img/logos/esa.svg
-  email: null
-
-- id: eso
-  name: ESO
-  full_name: European Southern Observatory
-  description: Designs, builds, and operates powerful ground-based astronomical telescopes for observing the universe.
-  domain: Astronomy
-  eosc_cluster: ESCAPE
-  ireland_status: Member
-  tier: to_be_onboarded
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.eso.org/public/"
-  logo: img/logos/eso.png
-  email: null
-
-- id: esrf
-  name: ESRF
-  full_name: European Synchrotron Radiation Facility
-  description: Provides a world-leading source of synchrotron-generated X-rays for a wide range of scientific research.
-  domain: Materials & Life Sciences
-  eosc_cluster: PANOSC
-  ireland_status: Not a Member
-  tier: not_member
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.esrf.fr/"
-  logo: img/logos/esrf.jpg
-  email: null
-
-- id: ill
-  name: ILL
-  full_name: Institut Laue-Langevin
-  description: An international research centre at the leading edge of neutron science and technology.
-  domain: Neutron Science
-  eosc_cluster: PANOSC
-  ireland_status: Not a Member
-  tier: not_member
-  category: eiro
-  roadmap_status: null  # Project | Landmark, from the 2021 ESFRI roadmap (dated)
-  site_structure: null  # Distributed | Single-sited, from the 2021 ESFRI roadmap (dated)
-  website: "https://www.ill.eu/en/"
-  logo: img/logos/ill.png
   email: null

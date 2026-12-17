@@ -12,7 +12,6 @@ interface Entry {
   eosc_cluster: string;
   ireland_status: string;
   tier: "engaged" | "to_be_onboarded" | "not_member";
-  category: "esfri" | "eiro";
   roadmap_status: "Project" | "Landmark" | null;
   site_structure: "Distributed" | "Single-sited" | null;
   website: string | null;
@@ -43,25 +42,25 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
   {
     key: "to_be_onboarded",
     label: "To Be Onboarded",
-    intro: "Ireland is a member/observer of this ESFRI or EIRO, but it isn't part of the IENN grassroots forum yet.",
+    intro: "Ireland is a member of this ESFRI, but it isn't part of the IENN grassroots forum yet.",
   },
   {
     key: "not_member",
     label: "Not a Member",
-    intro: "Ireland is not currently a member of this ESFRI or EIRO.",
+    intro: "Ireland is not currently a member of this ESFRI.",
   },
 ];
 ---
 
-<BaseLayout title="Members" description="ESFRI Research Infrastructures and EIROs, and Ireland's engagement with each, via the IENN grassroots forum.">
+<BaseLayout title="Members" description="ESFRI Research Infrastructures, and Ireland's engagement with each, via the IENN grassroots forum.">
   <section class="section page-header-section">
     <div class="container">
       <p class="eyebrow">Members</p>
-      <h1>ESFRI &amp; EIRO Registry</h1>
+      <h1>ESFRI Registry</h1>
       <p class="section-intro" style="margin-left:0;">
-        Every ESFRI Research Infrastructure and EIRO, classified by Ireland's
-        current engagement with the IENN grassroots forum. Filter by type,
-        thematic area, or search by name below.
+        Every ESFRI Research Infrastructure, classified by Ireland's
+        current engagement with the IENN grassroots forum. Filter by
+        thematic area or search by name below.
       </p>
     </div>
   </section>
@@ -76,19 +75,9 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
               <h3 class="legend-subheading">Engagement tiers</h3>
               <ul class="legend-list">
                 <li><span class="badge badge-tier-engaged">Engaged</span> — founding/active IENN members.</li>
-                <li><span class="badge badge-tier-to-be-onboarded">To Be Onboarded</span> — Ireland has ESFRI/EIRO membership or links, but isn't in IENN yet.</li>
+                <li><span class="badge badge-tier-to-be-onboarded">To Be Onboarded</span> — Ireland is a member, but the infrastructure isn't in IENN yet.</li>
                 <li><span class="badge badge-tier-not-member">Not a Member</span> — Ireland has no current membership.</li>
               </ul>
-            </div>
-            <div>
-              <h3 class="legend-subheading">ESFRI vs EIRO</h3>
-              <p class="legend-text">
-                <strong>ESFRI</strong> Research Infrastructures are on the European
-                Strategy Forum on Research Infrastructures roadmap. <strong>EIROs</strong>
-                (European Intergovernmental Research Organisations, e.g. CERN, EMBL, ESA)
-                are related but separate treaty-based organisations, included here for
-                their European significance.
-              </p>
             </div>
             <div>
               <h3 class="legend-subheading">Project vs Landmark</h3>
@@ -115,14 +104,6 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       </details>
 
       <div class="registry-filters card">
-        <div class="filter-field">
-          <label for="category-filter">Type</label>
-          <select id="category-filter">
-            <option value="">ESFRI &amp; EIRO</option>
-            <option value="esfri">ESFRI only</option>
-            <option value="eiro">EIRO only</option>
-          </select>
-        </div>
         <div class="filter-field">
           <label for="domain-filter">Thematic area</label>
           <select id="domain-filter">
@@ -151,9 +132,8 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
               .filter((e) => e.tier === tier.key)
               .map((entry) => (
                 <div
-                  class:list={["card", "org-card", entry.category === "eiro" && "org-card-eiro"]}
+                  class="card org-card"
                   data-domain={entry.domain}
-                  data-category={entry.category}
                   data-search={`${entry.name} ${entry.full_name ?? ""}`.toLowerCase()}
                 >
                   {entry.website && (
@@ -165,9 +145,6 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
                       aria-label={`Visit ${entry.name} website`}
                     ></a>
                   )}
-                  <span class={`org-category-tag org-category-tag-${entry.category}`}>
-                    {entry.category === "eiro" ? "EIRO" : "ESFRI"}
-                  </span>
                   <div class="org-card-head">
                     {entry.logo ? (
                       <img class="org-logo" src={`${base}${entry.logo}`} alt="" loading="lazy" />
@@ -217,7 +194,6 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
   </section>
 
   <script>
-    const categoryFilter = document.querySelector<HTMLSelectElement>("#category-filter");
     const domainFilter = document.querySelector<HTMLSelectElement>("#domain-filter");
     const searchFilter = document.querySelector<HTMLInputElement>("#search-filter");
     const clearBtn = document.querySelector<HTMLButtonElement>("#filter-clear");
@@ -226,16 +202,14 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
     const tierSections = Array.from(document.querySelectorAll<HTMLDivElement>("[data-tier-section]"));
 
     function applyFilters() {
-      const category = categoryFilter?.value ?? "";
       const domain = domainFilter?.value ?? "";
       const search = (searchFilter?.value ?? "").trim().toLowerCase();
       let visible = 0;
 
       cards.forEach((card) => {
-        const matchesCategory = !category || card.dataset.category === category;
         const matchesDomain = !domain || card.dataset.domain === domain;
         const matchesSearch = !search || (card.dataset.search ?? "").includes(search);
-        const show = matchesCategory && matchesDomain && matchesSearch;
+        const show = matchesDomain && matchesSearch;
         card.style.display = show ? "" : "none";
         if (show) visible++;
       });
@@ -252,11 +226,9 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       }
     }
 
-    categoryFilter?.addEventListener("change", applyFilters);
     domainFilter?.addEventListener("change", applyFilters);
     searchFilter?.addEventListener("input", applyFilters);
     clearBtn?.addEventListener("click", () => {
-      if (categoryFilter) categoryFilter.value = "";
       if (domainFilter) domainFilter.value = "";
       if (searchFilter) searchFilter.value = "";
       applyFilters();
@@ -416,33 +388,6 @@ const tiers: { key: Entry["tier"]; label: string; intro: string }[] = [
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
-      padding-top: calc(var(--space-5) + var(--space-3));
-    }
-
-    .org-card-eiro {
-      background: var(--color-eiro-card-bg);
-    }
-
-    .org-category-tag {
-      position: absolute;
-      top: var(--space-3);
-      right: var(--space-3);
-      z-index: 2;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2em 0.6em;
-      border-radius: 999px;
-      color: #fff;
-    }
-
-    .org-category-tag-esfri {
-      background: var(--color-esfri-tag-bg);
-    }
-
-    .org-category-tag-eiro {
-      background: var(--color-eiro-tag-bg);
     }
 
     .org-card-link {
